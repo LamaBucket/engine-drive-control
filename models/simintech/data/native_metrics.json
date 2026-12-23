@@ -1,0 +1,218 @@
+{
+  "01_Baseline": {
+    "native_rows": 1200001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 0.0,
+    "peak_ms": 12000.0,
+    "settling_ms": 5869.28,
+    "end_error_pct": 0.03239589746789617
+  },
+  "02_Continuous_PID": {
+    "native_rows": 1200001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 1.5233492591919973,
+    "peak_ms": 322.23,
+    "settling_ms": 46.07,
+    "end_error_pct": 0.00010323737900108654
+  },
+  "03_RK2_1000Hz": {
+    "native_rows": 120001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 1.5284539195290048,
+    "peak_ms": 57.0,
+    "settling_ms": 45.0,
+    "end_error_pct": 0.00010316150100830868,
+    "matched_samples": 12001,
+    "max_abs_y_error": 5.000444502911705e-13,
+    "max_abs_u_error": 4.501998773775995e-10,
+    "reference_settling_ms": 45.0,
+    "first_samples": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        3370.14726862745
+      ],
+      [
+        0.001,
+        0.0,
+        1.0,
+        131.05987585544
+      ],
+      [
+        0.002,
+        0.00530534902053462,
+        0.994694650979465,
+        49.7189429962993
+      ],
+      [
+        0.003,
+        0.0153196625294876,
+        0.984680337470512,
+        31.9597771693074
+      ]
+    ],
+    "pass_y_tolerance": true,
+    "pass_settling_tolerance": true,
+    "max_abs_y_vs_firmware_host": 1.4368982974577449e-06
+  },
+  "04_RK2_100Hz": {
+    "native_rows": 120001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 7.867530379698007,
+    "peak_ms": 40.0,
+    "settling_ms": 70.0,
+    "end_error_pct": 0.00010243830099732065,
+    "matched_samples": 1201,
+    "max_abs_y_error": 5.000444502911705e-13,
+    "max_abs_u_error": 2.1998403099132702e-11,
+    "reference_settling_ms": 70.0,
+    "first_samples": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        676.964246376812
+      ],
+      [
+        0.01,
+        0.0,
+        1.0,
+        -428.513141986978
+      ],
+      [
+        0.02,
+        0.756295993999094,
+        0.243704006000906,
+        -42.368290350605
+      ],
+      [
+        0.03,
+        0.971553985406278,
+        0.0284460145937225,
+        -80.0082377446083
+      ]
+    ],
+    "pass_y_tolerance": true,
+    "pass_settling_tolerance": true,
+    "max_abs_y_vs_firmware_host": 1.2383292635753662e-07
+  },
+  "04_RK2_5000Hz": {
+    "native_rows": 120001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 1.5234573668120088,
+    "peak_ms": 322.0,
+    "settling_ms": 45.8,
+    "end_error_pct": 0.00010322559300668388,
+    "matched_samples": 60001,
+    "max_abs_y_error": 5.000444502911705e-13,
+    "max_abs_u_error": 4.899902705801651e-10,
+    "reference_settling_ms": 45.8,
+    "first_samples": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        5501.68901096774
+      ],
+      [
+        0.0002,
+        0.0,
+        1.0,
+        3748.31739710718
+      ],
+      [
+        0.0004,
+        7.10749449104395e-05,
+        0.99992892505509,
+        2560.16181353891
+      ],
+      [
+        0.0006,
+        0.000259441415725017,
+        0.999740558584275,
+        1754.63872065749
+      ]
+    ],
+    "pass_y_tolerance": true,
+    "pass_settling_tolerance": true,
+    "max_abs_y_vs_firmware_host": 7.3413842129888e-06
+  },
+  "04_RK2_500Hz": {
+    "native_rows": 120001,
+    "native_start_s": 0.0,
+    "native_end_s": 12.0,
+    "recorder_vs_reopened_end_abs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "overshoot_pct": 2.281488203124993,
+    "peak_ms": 56.0,
+    "settling_ms": 62.0,
+    "end_error_pct": 0.00010308133799874497,
+    "matched_samples": 6001,
+    "max_abs_y_error": 5.000444502911705e-13,
+    "max_abs_u_error": 1.1004885891452432e-10,
+    "reference_settling_ms": 62.0,
+    "first_samples": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        2283.35666315789
+      ],
+      [
+        0.002,
+        0.0,
+        1.0,
+        -633.784304155125
+      ],
+      [
+        0.004,
+        0.0278284093322368,
+        0.972171590667763,
+        224.011185859349
+      ],
+      [
+        0.006,
+        0.0676142149578076,
+        0.932385785042192,
+        -76.468081561412
+      ]
+    ],
+    "pass_y_tolerance": true,
+    "pass_settling_tolerance": true,
+    "max_abs_y_vs_firmware_host": 6.963797951620165e-07
+  }
+}

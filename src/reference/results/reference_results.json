@@ -1,0 +1,371 @@
+{
+  "parameters": {
+    "kp": 66.2,
+    "ki": 51.4,
+    "kd": 3.37,
+    "tf_s": 0.00052
+  },
+  "definitions": {
+    "reference": "unit step at t=0; all histories and plant states zero",
+    "duration_s": 12.0,
+    "settling": "first sample after the last sample outside [0.98,1.02]; no interpolation",
+    "models": "rk2 = numerical object on board; zoh = exact continuous object at sample times",
+    "steady_error": "zero analytic limit of a stable loop; final sampled error is reported separately",
+    "limits": "linear model; no saturation, quantization, noise, extra delay or MCU runtime measurement",
+    "display": "round display values to at most 2 decimal places; keep exact fractions in computations"
+  },
+  "coefficients": {
+    "100": {
+      "kp": {
+        "fraction": "331/5",
+        "value": 66.2
+      },
+      "bi": {
+        "fraction": "257/1000",
+        "value": 0.257
+      },
+      "ad": {
+        "fraction": "-56/69",
+        "value": -0.8115942028985508
+      },
+      "bd": {
+        "fraction": "42125/69",
+        "value": 610.5072463768116
+      },
+      "b0": {
+        "fraction": "46710533/69000",
+        "value": 676.9642463768116
+      },
+      "b1": {
+        "fraction": "-3403139/2760",
+        "value": -1233.021376811594
+      },
+      "b2": {
+        "fraction": "4804024/8625",
+        "value": 556.9882898550725
+      },
+      "u1": {
+        "fraction": "13/69",
+        "value": 0.18840579710144928
+      },
+      "u2": {
+        "fraction": "56/69",
+        "value": 0.8115942028985508
+      }
+    },
+    "500": {
+      "kp": {
+        "fraction": "331/5",
+        "value": 66.2
+      },
+      "bi": {
+        "fraction": "257/5000",
+        "value": 0.0514
+      },
+      "ad": {
+        "fraction": "-6/19",
+        "value": -0.3157894736842105
+      },
+      "bd": {
+        "fraction": "42125/19",
+        "value": 2217.1052631578946
+      },
+      "b0": {
+        "fraction": "216918883/95000",
+        "value": 2283.3566631578947
+      },
+      "b1": {
+        "fraction": "-17021863/3800",
+        "value": -4479.437631578948
+      },
+      "b2": {
+        "fraction": "104320271/47500",
+        "value": 2196.2162315789474
+      },
+      "u1": {
+        "fraction": "13/19",
+        "value": 0.6842105263157895
+      },
+      "u2": {
+        "fraction": "6/19",
+        "value": 0.3157894736842105
+      }
+    },
+    "1000": {
+      "kp": {
+        "fraction": "331/5",
+        "value": 66.2
+      },
+      "bi": {
+        "fraction": "257/10000",
+        "value": 0.0257
+      },
+      "ad": {
+        "fraction": "1/51",
+        "value": 0.0196078431372549
+      },
+      "bd": {
+        "fraction": "168500/51",
+        "value": 3303.921568627451
+      },
+      "b0": {
+        "fraction": "1718775107/510000",
+        "value": 3370.147268627451
+      },
+      "b1": {
+        "fraction": "-68088223/10200",
+        "value": -6675.315980392157
+      },
+      "b2": {
+        "fraction": "1685661743/510000",
+        "value": 3305.2191039215686
+      },
+      "u1": {
+        "fraction": "52/51",
+        "value": 1.0196078431372548
+      },
+      "u2": {
+        "fraction": "-1/51",
+        "value": -0.0196078431372549
+      }
+    },
+    "5000": {
+      "kp": {
+        "fraction": "331/5",
+        "value": 66.2
+      },
+      "bi": {
+        "fraction": "257/50000",
+        "value": 0.00514
+      },
+      "ad": {
+        "fraction": "21/31",
+        "value": 0.6774193548387096
+      },
+      "bd": {
+        "fraction": "168500/31",
+        "value": 5435.4838709677415
+      },
+      "b0": {
+        "fraction": "8527617967/1550000",
+        "value": 5501.6890109677415
+      },
+      "b1": {
+        "fraction": "-1702211743/155000",
+        "value": -10982.01124516129
+      },
+      "b2": {
+        "fraction": "8494504603/1550000",
+        "value": 5480.325550322581
+      },
+      "u1": {
+        "fraction": "52/31",
+        "value": 1.6774193548387097
+      },
+      "u2": {
+        "fraction": "-21/31",
+        "value": -0.6774193548387096
+      }
+    }
+  },
+  "baseline": {
+    "closed_loop_poles": [
+      -100.2155809110979,
+      -24.111928565486227,
+      -0.6724905234159003
+    ],
+    "overshoot_pct": 0.0,
+    "settling_2pct_s": 5.869291257185677,
+    "settling_5pct_s": 4.506757957504607,
+    "steady_error_limit": 0.0
+  },
+  "cases": [
+    {
+      "overshoot_pct": 7.867530379697807,
+      "settling_2pct_s_sample_grid": 0.07,
+      "peak_value": 1.078675303796978,
+      "peak_time_s_sample_grid": 0.04,
+      "last_value": 1.0000010243830115,
+      "last_error_pct": 0.00010243830115275188,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 676.9642463768116,
+      "method": "rk2",
+      "frequency_hz": 100,
+      "precision": "float64",
+      "spectral_radius": 0.9917703143440264
+    },
+    {
+      "overshoot_pct": 2.2814882031247707,
+      "settling_2pct_s_sample_grid": 0.062,
+      "peak_value": 1.0228148820312477,
+      "peak_time_s_sample_grid": 0.056,
+      "last_value": 1.0000010308133775,
+      "last_error_pct": 0.0001030813377544959,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 2283.3566631578947,
+      "method": "rk2",
+      "frequency_hz": 500,
+      "precision": "float64",
+      "spectral_radius": 0.9983485126430967
+    },
+    {
+      "overshoot_pct": 1.528453919529249,
+      "settling_2pct_s_sample_grid": 0.045,
+      "peak_value": 1.0152845391952925,
+      "peak_time_s_sample_grid": 0.057,
+      "last_value": 1.0000010316150132,
+      "last_error_pct": 0.00010316150131917112,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 3370.147268627451,
+      "method": "rk2",
+      "frequency_hz": 1000,
+      "precision": "float64",
+      "spectral_radius": 0.9991739081111176
+    },
+    {
+      "overshoot_pct": 1.5234573668118978,
+      "settling_2pct_s_sample_grid": 0.0458,
+      "peak_value": 1.015234573668119,
+      "peak_time_s_sample_grid": 0.322,
+      "last_value": 1.0000010322559296,
+      "last_error_pct": 0.00010322559296227496,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 5501.6890109677415,
+      "method": "rk2",
+      "frequency_hz": 5000,
+      "precision": "float64",
+      "spectral_radius": 0.9998347258662488
+    },
+    {
+      "overshoot_pct": 11.175884961253658,
+      "settling_2pct_s_sample_grid": 0.12,
+      "peak_value": 1.1117588496125366,
+      "peak_time_s_sample_grid": 0.05,
+      "last_value": 1.0000010243918604,
+      "last_error_pct": 0.00010243918604491142,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 676.9642463768116,
+      "method": "zoh",
+      "frequency_hz": 100,
+      "precision": "float64",
+      "spectral_radius": 0.9917703127042682
+    },
+    {
+      "overshoot_pct": 2.36823063155307,
+      "settling_2pct_s_sample_grid": 0.062,
+      "peak_value": 1.0236823063155307,
+      "peak_time_s_sample_grid": 0.056,
+      "last_value": 1.0000010308138172,
+      "last_error_pct": 0.00010308138171932768,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 2283.3566631578947,
+      "method": "zoh",
+      "frequency_hz": 500,
+      "precision": "float64",
+      "spectral_radius": 0.9983485126267392
+    },
+    {
+      "overshoot_pct": 1.5465992070557544,
+      "settling_2pct_s_sample_grid": 0.045,
+      "peak_value": 1.0154659920705575,
+      "peak_time_s_sample_grid": 0.057,
+      "last_value": 1.0000010316151233,
+      "last_error_pct": 0.00010316151233258353,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 3370.147268627451,
+      "method": "zoh",
+      "frequency_hz": 1000,
+      "precision": "float64",
+      "spectral_radius": 0.999173908109067
+    },
+    {
+      "overshoot_pct": 1.5234566081674394,
+      "settling_2pct_s_sample_grid": 0.0458,
+      "peak_value": 1.0152345660816744,
+      "peak_time_s_sample_grid": 0.322,
+      "last_value": 1.0000010322559412,
+      "last_error_pct": 0.0001032255941169069,
+      "steady_error_limit": 0.0,
+      "max_abs_control": 5501.6890109677415,
+      "method": "zoh",
+      "frequency_hz": 5000,
+      "precision": "float64",
+      "spectral_radius": 0.9998347258662332
+    }
+  ],
+  "float32_cases": [
+    {
+      "overshoot_pct": 7.867527008056641,
+      "settling_2pct_s_sample_grid": 0.07,
+      "peak_value": 1.0786752700805664,
+      "peak_time_s_sample_grid": 0.04,
+      "last_value": 1.000001072883606,
+      "last_error_pct": 0.00010728836059570312,
+      "max_abs_control": 676.9642333984375,
+      "method": "rk2",
+      "frequency_hz": 100,
+      "precision": "float32",
+      "max_abs_output_difference_from_float64": 1.2383292302686755e-07,
+      "max_abs_control_difference_from_float64": 6.981299533016372e-05
+    },
+    {
+      "overshoot_pct": 2.281486988067627,
+      "settling_2pct_s_sample_grid": 0.062,
+      "peak_value": 1.0228148698806763,
+      "peak_time_s_sample_grid": 0.056,
+      "last_value": 1.0000011920928955,
+      "last_error_pct": 0.00011920928955078125,
+      "max_abs_control": 2283.356689453125,
+      "method": "rk2",
+      "frequency_hz": 500,
+      "precision": "float32",
+      "max_abs_output_difference_from_float64": 6.963797973824626e-07,
+      "max_abs_control_difference_from_float64": 0.00022388142845081142
+    },
+    {
+      "overshoot_pct": 1.5284419059753418,
+      "settling_2pct_s_sample_grid": 0.045,
+      "peak_value": 1.0152844190597534,
+      "peak_time_s_sample_grid": 0.057,
+      "last_value": 1.000001072883606,
+      "last_error_pct": 0.00010728836059570312,
+      "max_abs_control": 3370.147216796875,
+      "method": "rk2",
+      "frequency_hz": 1000,
+      "precision": "float32",
+      "max_abs_output_difference_from_float64": 1.4368982925727636e-06,
+      "max_abs_control_difference_from_float64": 0.00032345189876240856
+    },
+    {
+      "overshoot_pct": 1.5234589576721191,
+      "settling_2pct_s_sample_grid": 0.0458,
+      "peak_value": 1.0152345895767212,
+      "peak_time_s_sample_grid": 0.3206,
+      "last_value": 1.0000011920928955,
+      "last_error_pct": 0.00011920928955078125,
+      "max_abs_control": 5501.68896484375,
+      "method": "rk2",
+      "frequency_hz": 5000,
+      "precision": "float32",
+      "max_abs_output_difference_from_float64": 7.341384211212443e-06,
+      "max_abs_control_difference_from_float64": 0.0015065979972333702
+    }
+  ],
+  "float32_1000Hz": {
+    "overshoot_pct": 1.5284419059753418,
+    "settling_2pct_s_sample_grid": 0.045,
+    "peak_value": 1.0152844190597534,
+    "peak_time_s_sample_grid": 0.057,
+    "last_value": 1.000001072883606,
+    "last_error_pct": 0.00010728836059570312,
+    "max_abs_control": 3370.147216796875,
+    "method": "rk2",
+    "frequency_hz": 1000,
+    "precision": "float32",
+    "max_abs_output_difference_from_float64": 1.4368982925727636e-06,
+    "max_abs_control_difference_from_float64": 0.00032345189876240856
+  },
+  "rk2_vs_zoh_1000Hz": {
+    "max_abs_output_difference_sample_grid": 0.0008848138686916927
+  }
+}

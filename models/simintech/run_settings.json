@@ -1,0 +1,48 @@
+{
+  "native_run_completed": true,
+  "duration_s": 12,
+  "initial_state": 0,
+  "controller_history": 0,
+  "step_input": {
+    "time_s": 0,
+    "before": 0,
+    "after": 1
+  },
+  "xprt_configuration": {
+    "continuous_step_us": 10,
+    "discrete_engine_step_us": 100,
+    "integration_method": "im_euler.dll",
+    "source": "project/layers/layer/parameters"
+  },
+  "state_update": "В дискретном проекте динамика определяется блоками задержки одного такта с tau=1/f; выход x3 от старого состояния.",
+  "discrete_endpoints": "k=0 ... 12*f inclusive",
+  "plot_windows_s": [
+    [
+      0,
+      0.15
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "baseline_plot_window_s": [
+    0,
+    7
+  ],
+  "acceptance": {
+    "max_abs_y_error": "1/1000000",
+    "settling_time_tolerance_ticks": 1
+  },
+  "native_engine": "SimInTech 2.26.9.29 / mmain.exe",
+  "vm": 112,
+  "windows_session_id": 2,
+  "measurement": "Native time, y, e and u from SimInTech recorder on the verified block graph",
+  "executions": [
+    "clean project until 12 s and save",
+    "open saved project, run to 12 s and save again"
+  ],
+  "initial_delay_pending_input": "Unit-step tick 0 input of each delay; current outputs and pre-step plant/PID state zero; see scripts/initialize_delays.py",
+  "axis_number_format": "0.##",
+  "native_validation": "native/roundtrip.json"
+}
