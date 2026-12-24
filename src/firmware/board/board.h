@@ -7,9 +7,14 @@
 #ifndef MODE
 #define MODE 0
 #endif
-_Static_assert(FREQUENCY == 100 || FREQUENCY == 500 || FREQUENCY == 1000 || FREQUENCY == 5000, "unsupported frequency");
+_Static_assert(FREQUENCY == 100 || FREQUENCY == 500 || FREQUENCY == 1000 || FREQUENCY == 5000,
+               "unsupported frequency");
 _Static_assert(MODE >= 0 && MODE <= 2, "0 live / 1 unit / 2 latched ADC");
-typedef struct { Sample sample; float overshoot_pct; unsigned valid; } View;
+typedef struct {
+    Sample sample;
+    float overshoot_pct;
+    unsigned valid;
+} View;
 #ifndef USE_SW1
 #define USE_SW1 1
 #endif

@@ -1,10 +1,15 @@
 #include "loop.h"
-void plant_advance(Loop *s, float u) {
-    const Plant old = s->x;
-    const float h = s->h;
-    float m1 = old.x1 + (h/2)*(100*(u-old.x1));
-    float m2 = old.x2 + (h/2)*(25*(old.x1-old.x2));
-    /* RHS is independent of the midpoint angle. */
-    s->x = (Plant){old.x1 + h*100*(u-m1), old.x2 + h*25*(m1-m2),
-                   old.y + h*0.65f*m2};
+
+void plant_advance(Loop *loop, float control) {
+    const Plant previous = loop->x;
+    const float step = loop->h;
+
+    /* Estimate the first two states at the midpoint of the sampling interval. */
+    const float midpoint_x1 = previous.x1 + (step / 2) * (100 * (control - previous.x1));
+    const float midpoint_x2 = previous.x2 + (step / 2) * (25 * (previous.x1 - previous.x2));
+
+    /* The state derivatives do not depend on the angle itself. */
+    loop->x = (Plant){.x1 = previous.x1 + step * 100 * (control - midpoint_x1),
+                      .x2 = previous.x2 + step * 25 * (midpoint_x1 - midpoint_x2),
+                      .y = previous.y + step * 0.65f * midpoint_x2};
 }

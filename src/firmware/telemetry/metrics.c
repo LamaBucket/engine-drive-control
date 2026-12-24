@@ -1,7 +1,15 @@
 #include "metrics.h"
-void measure(Metrics *m, Sample s) {
-    if (s.y > m->peak) m->peak = s.y;
-    float error = s.r - s.y;
-    m->end_error = error < 0 ? -error : error;
-    if (m->end_error > 0.02f*s.r) m->outside_plus_one = s.tick + 1;
+
+void measure(Metrics *metrics, Sample sample) {
+    if (sample.y > metrics->peak) {
+        metrics->peak = sample.y;
+    }
+
+    const float error = sample.r - sample.y;
+    metrics->end_error = error < 0 ? -error : error;
+
+    /* Each later excursion invalidates the previous settling-time estimate. */
+    if (metrics->end_error > 0.02f * sample.r) {
+        metrics->outside_plus_one = sample.tick + 1;
+    }
 }

@@ -13,7 +13,9 @@ unsigned graph_selected(uint32_t now) {
     }
     if (candidate != stable && now - changed_at >= 30) {
         stable = candidate;
-        if (stable) graph = !graph;
+        if (stable) {
+            graph = !graph;
+        }
     }
 #else
     if (now - changed_at >= 3000) {
