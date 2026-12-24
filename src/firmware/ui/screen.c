@@ -1,28 +1,32 @@
 #include "board.h"
+#include "display.h"
 
-#if MODE == 1
+#define BUTTON_DEBOUNCE_MS 30u
+#define SCREEN_SWITCH_MS 3000u
+
+#if MODE == MODE_UNIT_STEP
 unsigned graph_selected(uint32_t now) {
-    static unsigned graph = 1;
-    static uint32_t changed_at;
+    static unsigned show_graph = 1;
+    static uint32_t last_change_ms;
 #if USE_SW1
-    static unsigned candidate, stable;
-    unsigned pressed = (GPIOA->IDR & GPIO_PIN_9) == 0;
-    if (pressed != candidate) {
-        candidate = pressed;
-        changed_at = now;
+    static unsigned candidate_pressed, stable_pressed;
+    unsigned pressed = board_button_pressed();
+    if (pressed != candidate_pressed) {
+        candidate_pressed = pressed;
+        last_change_ms = now;
     }
-    if (candidate != stable && now - changed_at >= 30) {
-        stable = candidate;
-        if (stable) {
-            graph = !graph;
+    if (candidate_pressed != stable_pressed && now - last_change_ms >= BUTTON_DEBOUNCE_MS) {
+        stable_pressed = candidate_pressed;
+        if (stable_pressed) {
+            show_graph = !show_graph;
         }
     }
 #else
-    if (now - changed_at >= 3000) {
-        changed_at = now;
-        graph = !graph;
+    if (now - last_change_ms >= SCREEN_SWITCH_MS) {
+        last_change_ms = now;
+        show_graph = !show_graph;
     }
 #endif
-    return graph;
+    return show_graph;
 }
 #endif

@@ -9,7 +9,7 @@ NAME := $(NAME)_auto
 endif
 VENDOR = vendor
 DRIVERS = $(VENDOR)/Drivers
-INC = -Iboard \
+INC = -I. -Iui -Iboard \
     -Icontrol \
     -Itelemetry \
     -I$(VENDOR)/Core/Inc \
@@ -34,7 +34,7 @@ DEFS = -DSTM32F103xB -DUSE_HAL_DRIVER -DFREQUENCY=$(FREQUENCY) -DMODE=$(MODE) -D
 
 all: $(NAME).bin
 
-$(NAME).elf: $(APP) $(LIB) $(wildcard board/*.h control/*.h telemetry/*.h ui/*.h) $(VENDOR)/STM32F103C8TX_FLASH.ld Makefile
+$(NAME).elf: $(APP) $(LIB) $(wildcard *.h board/*.h control/*.h telemetry/*.h ui/*.h) $(VENDOR)/STM32F103C8TX_FLASH.ld Makefile
 	@mkdir -p build
 	$(CROSS)gcc $(FLAGS) $(INC) $(DEFS) $(APP) $(LIB) -T$(VENDOR)/STM32F103C8TX_FLASH.ld -nostartfiles --specs=nano.specs --specs=nosys.specs  -Wl,--gc-sections,--print-memory-usage -o $@
 	$(CROSS)size $@

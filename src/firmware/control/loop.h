@@ -3,20 +3,20 @@
 #include <stdint.h>
 
 typedef struct {
-    float x1; /* Scaled EMU output. */
-    float x2; /* Scaled motor speed. */
-    float y;  /* Output angle. */
+    float emu_output;  /* Scaled EMU output. */
+    float motor_speed; /* Scaled motor speed. */
+    float y;           /* Output angle. */
 } Plant;
 
 typedef struct {
-    float h; /* Sampling period, seconds. */
-    float a; /* Derivative feedback coefficient. */
-    float b; /* Derivative error coefficient. */
-    float c; /* Trapezoidal integral coefficient. */
+    float sample_period;    /* Sampling period, seconds. */
+    float derivative_decay; /* Derivative feedback coefficient. */
+    float derivative_gain;  /* Derivative error coefficient. */
+    float integral_gain;    /* Trapezoidal integral coefficient. */
     float integral;
     float derivative;
     float previous_error;
-    Plant x;
+    Plant plant;
 } Loop;
 
 /* Binary SWD record: uint32 tick followed by three IEEE 754 floats. */

@@ -12,14 +12,20 @@ RAM_BASE = 0x20000000
 SAMPLE = struct.Struct("<Ifff")
 
 
-def read_capture(elf_path: Path, dump_path: Path) -> dict:
-    """Return recorded samples and the final controller state."""
+def load_symbols(elf_path: Path) -> dict:
     with elf_path.open("rb") as stream:
         elf = ELFFile(stream)
         symbols = {
             symbol.name: symbol["st_value"]
             for symbol in elf.get_section_by_name(".symtab").iter_symbols()
         }
+
+    return symbols
+
+
+def read_capture(elf_path: Path, dump_path: Path) -> dict:
+    """Return recorded samples and the final controller state."""
+    symbols = load_symbols(elf_path)
 
     memory = dump_path.read_bytes()
 
@@ -80,14 +86,18 @@ def main():
     args = parser.parse_args()
 
     capture = read_capture(args.elf, args.dump)
-    args.output.mkdir(parents=True, exist_ok=True)
+    save_capture(capture, args.output)
+
+
+def save_capture(capture: dict, output_directory: Path):
+    output_directory.mkdir(parents=True, exist_ok=True)
     frequency = capture["metrics"]["frequency_hz"]
-    with (args.output / "trace.csv").open("w", newline="") as stream:
+    with (output_directory / "trace.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["tick", "t_ms", "r", "y", "u"])
         for tick, reference, output, control in capture["samples"]:
             writer.writerow([tick, 1000 * tick / frequency, reference, output, control])
-    (args.output / "metrics.json").write_text(
+    (output_directory / "metrics.json").write_text(
         json.dumps(capture["metrics"], indent=2) + "\n", encoding="utf-8"
     )
 

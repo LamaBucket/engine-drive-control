@@ -1,0 +1,22 @@
+#pragma once
+
+#ifndef FREQUENCY
+#define FREQUENCY 1000
+#endif
+#ifndef MODE
+#define MODE 0
+#endif
+#ifndef USE_SW1
+#define USE_SW1 1
+#endif
+
+#define MODE_LIVE_REFERENCE 0
+#define MODE_UNIT_STEP 1
+#define MODE_LATCHED_REFERENCE 2
+
+#define EXPERIMENT_SECONDS 12u
+#define EXPERIMENT_TICKS (EXPERIMENT_SECONDS * FREQUENCY)
+#define GRAPH_WINDOW_MS 150u
+#define GRAPH_LAST_TICK (FREQUENCY * GRAPH_WINDOW_MS / 1000)
+#define DISPLAY_REFRESH_MS 200u
+#define TRACE_CAPACITY 768u

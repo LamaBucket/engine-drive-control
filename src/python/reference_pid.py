@@ -59,88 +59,107 @@ def coefficients(fs: int) -> dict:
     }
 
 
-def plant_matrices(fs: int, method: str) -> tuple[np.ndarray, np.ndarray]:
-    h = 1.0 / fs
+def plant_matrices(frequency: int, method: str) -> tuple[np.ndarray, np.ndarray]:
+    step = 1.0 / frequency
     if method == "rk2":
-        return np.eye(3) + h * A + h * h / 2 * (A @ A), h * B + h * h / 2 * (A @ B)
+        return np.eye(3) + step * A + step * step / 2 * (
+            A @ A
+        ), step * B + step * step / 2 * (A @ B)
     if method == "zoh":
-        aug = np.zeros((4, 4))
-        aug[:3, :3], aug[:3, 3] = A, B
-        E = expm(h * aug)
-        return E[:3, :3], E[:3, 3]
+        augmented = np.zeros((4, 4))
+        augmented[:3, :3], augmented[:3, 3] = A, B
+        discrete = expm(step * augmented)
+        return discrete[:3, :3], discrete[:3, 3]
     raise ValueError(method)
 
 
-def transition_matrix(fs: int, method: str) -> np.ndarray:
+def transition_matrix(frequency: int, method: str) -> np.ndarray:
     """Closed-loop state [plant(3), previous I, previous D, previous error]."""
-    co = coefficients(fs)
-    kp, bi, ad, bd = (co[key]["value"] for key in ("kp", "bi", "ad", "bd"))
-    Ap, Bp = plant_matrices(fs, method)
+    pid = coefficients(frequency)
+    kp, bi, ad, bd = (pid[key]["value"] for key in ("kp", "bi", "ad", "bd"))
+    plant_transition, plant_input = plant_matrices(frequency, method)
     b0 = kp + bi + bd
-    urow = np.array([0.0, 0.0, -b0, 1.0, ad, bi - bd])
-    M = np.zeros((6, 6))
-    M[:3, :3] = Ap
-    M[:3, :] += Bp[:, None] * urow
-    M[3, :] = [0.0, 0.0, -bi, 1.0, 0.0, bi]
-    M[4, :] = [0.0, 0.0, -bd, 0.0, ad, -bd]
-    M[5, 2] = -1.0
-    return M
+    control_row = np.array([0.0, 0.0, -b0, 1.0, ad, bi - bd])
+    closed_loop = np.zeros((6, 6))
+    closed_loop[:3, :3] = plant_transition
+    closed_loop[:3, :] += plant_input[:, None] * control_row
+    closed_loop[3, :] = [0.0, 0.0, -bi, 1.0, 0.0, bi]
+    closed_loop[4, :] = [0.0, 0.0, -bd, 0.0, ad, -bd]
+    closed_loop[5, 2] = -1.0
+    return closed_loop
 
 
-def rk2(x: np.ndarray, u, h, dtype):
+def rk2(state: np.ndarray, control, step, dtype):
     """Explicit scalar midpoint update, including float32 intermediates."""
     c100, c25, c065 = dtype(100), dtype(25), dtype(0.65)
-    f1 = c100 * (u - x[0])
-    f2 = c25 * (x[0] - x[1])
-    f3 = c065 * x[1]
-    half = h / dtype(2)
-    m1 = x[0] + half * f1
-    m2 = x[1] + half * f2
-    m3 = x[2] + half * f3
-    # m3 does not enter the right-hand side; retained above for explicit RK2.
-    _ = m3
+    emu_derivative = c100 * (control - state[0])
+    speed_derivative = c25 * (state[0] - state[1])
+    half = step / dtype(2)
+    midpoint_emu = state[0] + half * emu_derivative
+    midpoint_speed = state[1] + half * speed_derivative
     return np.array(
-        [x[0] + h * c100 * (u - m1), x[1] + h * c25 * (m1 - m2), x[2] + h * c065 * m2],
+        [
+            state[0] + step * c100 * (control - midpoint_emu),
+            state[1] + step * c25 * (midpoint_emu - midpoint_speed),
+            state[2] + step * c065 * midpoint_speed,
+        ],
         dtype=dtype,
     )
 
 
-def simulate(fs: int, method="rk2", dtype=np.float64, duration=12.0):
-    co = coefficients(fs)
-    kp, bi, ad, bd = (dtype(co[key]["value"]) for key in ("kp", "bi", "ad", "bd"))
-    h = dtype(1) / dtype(fs)
-    n = round(duration * fs)
-    x = np.zeros(3, dtype=dtype)
-    iprev = dprev = eprev = dtype(0)
-    t = np.arange(n + 1, dtype=np.float64) / fs
-    y, u, err = (np.empty(n + 1, dtype=np.float64) for _ in range(3))
+def simulate(frequency: int, method="rk2", dtype=np.float64, duration=12.0):
+    pid = coefficients(frequency)
+    kp, bi, ad, bd = (dtype(pid[key]["value"]) for key in ("kp", "bi", "ad", "bd"))
+    step = dtype(1) / dtype(frequency)
+    last_tick = round(duration * frequency)
+    state = np.zeros(3, dtype=dtype)
+    previous_integral = previous_derivative = previous_error = dtype(0)
+    time = np.arange(last_tick + 1, dtype=np.float64) / frequency
+    output, control, error = (
+        np.empty(last_tick + 1, dtype=np.float64) for _ in range(3)
+    )
     if method == "zoh":
-        Ap, Bp = plant_matrices(fs, method)
-        Ap, Bp = Ap.astype(dtype), Bp.astype(dtype)
-    for k in range(n + 1):
-        e = dtype(1) - x[2]
-        integral = iprev + bi * (e + eprev)
-        derivative = ad * dprev + bd * (e - eprev)
-        command = kp * e + integral + derivative
-        y[k], u[k], err[k] = float(x[2]), float(command), float(e)
-        if k != n:
-            x = rk2(x, command, h, dtype) if method == "rk2" else Ap @ x + Bp * command
-        iprev, dprev, eprev = integral, derivative, e
-    return t, y, u, err
+        plant_transition, plant_input = plant_matrices(frequency, method)
+        plant_transition, plant_input = plant_transition.astype(
+            dtype
+        ), plant_input.astype(dtype)
+    for tick in range(last_tick + 1):
+        current_error = dtype(1) - state[2]
+        integral = previous_integral + bi * (current_error + previous_error)
+        derivative = ad * previous_derivative + bd * (current_error - previous_error)
+        command = kp * current_error + integral + derivative
+        output[tick], control[tick], error[tick] = (
+            float(state[2]),
+            float(command),
+            float(current_error),
+        )
+        if tick != last_tick:
+            state = (
+                rk2(state, command, step, dtype)
+                if method == "rk2"
+                else plant_transition @ state + plant_input * command
+            )
+        previous_integral, previous_derivative, previous_error = (
+            integral,
+            derivative,
+            current_error,
+        )
+    return time, output, control, error
 
 
 def sampled_metrics(t, y, u, err):
     outside = np.flatnonzero(np.abs(y - 1.0) > 0.02)
     settled = len(outside) == 0 or outside[-1] < len(y) - 1
-    ts = (
-        float(t[outside[-1] + 1])
-        if len(outside) and settled
-        else 0.0 if not len(outside) else None
-    )
+    if not len(outside):
+        settling_time = 0.0
+    elif settled:
+        settling_time = float(t[outside[-1] + 1])
+    else:
+        settling_time = None
     peak_index = int(np.argmax(y))
     return {
         "overshoot_pct": float(max(0.0, y[peak_index] - 1.0) * 100),
-        "settling_2pct_s_sample_grid": ts,
+        "settling_2pct_s_sample_grid": settling_time,
         "peak_value": float(y[peak_index]),
         "peak_time_s_sample_grid": float(t[peak_index]),
         "last_value": float(y[-1]),
@@ -176,8 +195,7 @@ def baseline():
     }, response
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+def calculate_reference():
     base, response = baseline()
     result = {
         "parameters": {
@@ -244,6 +262,10 @@ def main():
             np.max(abs(f64[1] - traces["zoh", 1000][1]))
         ),
     }
+    return result, traces, response
+
+
+def save_results(result):
     (OUT / "reference_results.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -268,6 +290,9 @@ def main():
                     f"{c['last_error_pct']:.2f}",
                 ]
             )
+
+
+def plot_baseline(response):
     plt.rcParams.update({"font.size": 11, "figure.dpi": 150})
     fig, ax = plt.subplots(figsize=(7.8, 4.6))
     tb = np.linspace(0, 7, 1401)
@@ -284,6 +309,9 @@ def main():
     fig.savefig(OUT / "01_baseline.png")
     fig.savefig(OUT / "01_baseline.pdf")
     plt.close(fig)
+
+
+def plot_frequency_study(traces):
     fig, axes = plt.subplots(2, 1, figsize=(8, 7.2))
     for fs in FREQUENCIES:
         t, y, _, _ = traces["rk2", fs]
@@ -311,6 +339,9 @@ def main():
     fig.savefig(OUT / "02_frequency_study.png")
     fig.savefig(OUT / "02_frequency_study.pdf")
     plt.close(fig)
+
+
+def plot_integration_comparison(traces):
     fig, ax = plt.subplots(figsize=(8, 4.8))
     for method in ("rk2", "zoh"):
         t, y, _, _ = traces[method, 1000]
@@ -329,6 +360,15 @@ def main():
     fig.savefig(OUT / "03_rk2_vs_exact_zoh.png")
     fig.savefig(OUT / "03_rk2_vs_exact_zoh.pdf")
     plt.close(fig)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    result, traces, response = calculate_reference()
+    save_results(result)
+    plot_baseline(response)
+    plot_frequency_study(traces)
+    plot_integration_comparison(traces)
     print(
         json.dumps(
             {

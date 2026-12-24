@@ -1,21 +1,29 @@
-# Source after attaching to a halted, previously loaded target with matching ELF.
-# GDB must support Python. No reset, load, or flash command.
+# Attach with the ELF matching the firmware and halt the core before sourcing.
 python
-import csv, gdb
-def symbol(name):
+import csv
+import gdb
+
+def read_counter(name):
     return int(gdb.parse_and_eval(name))
-hz = symbol("trace_hz")
-n = symbol("trace_count")
-with open("board_trace.csv","w",newline="") as stream:
+
+frequency = read_counter("trace_hz")
+mode = read_counter("trace_mode")
+sample_count = read_counter("trace_count")
+records = gdb.parse_and_eval("trace")
+
+with open("board_trace.csv", "w", newline="") as stream:
     writer = csv.writer(stream)
-    writer.writerow(["method","f_hz","mode","tick","t_s","r","y","u"])
-    records = gdb.parse_and_eval("trace")
-    for k in range(n):
-        s = records[k]
-        tick = int(s["tick"])
-        writer.writerow(["RK2",hz,symbol("trace_mode"),tick,tick/hz,*[float(s[key]) for key in ("r","y","u")]])
-for metric in ("trace_overflow","missed_periods","isr_max_cycles"):
-    print(metric,gdb.parse_and_eval(metric))
-if symbol("trace_mode"):
+    writer.writerow(["method", "f_hz", "mode", "tick", "t_s", "r", "y", "u"])
+    for index in range(sample_count):
+        sample = records[index]
+        tick = int(sample["tick"])
+        writer.writerow([
+            "RK2", frequency, mode, tick, tick / frequency,
+            float(sample["r"]), float(sample["y"]), float(sample["u"]),
+        ])
+
+for name in ("trace_overflow", "missed_periods", "isr_max_cycles"):
+    print(name, read_counter(name))
+if mode:
     print("quality", gdb.parse_and_eval("quality"))
 end
