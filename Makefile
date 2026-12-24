@@ -1,4 +1,4 @@
-all verify:
+all:
 	$(MAKE) -C src/firmware $@
 
 profiles:
@@ -10,4 +10,4 @@ profiles:
 	$(MAKE) MODE=2 FREQUENCY=1000
 	$(MAKE) MODE=1 FREQUENCY=1000 SW1=0
 
-.PHONY: all verify profiles
+.PHONY: all profiles

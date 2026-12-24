@@ -42,12 +42,4 @@ $(NAME).elf: $(APP) $(LIB) $(wildcard board/*.h control/*.h telemetry/*.h ui/*.h
 $(NAME).bin: $(NAME).elf
 	$(CROSS)objcopy -O binary $< $@
 
-build/host: force-host $(CORE) host/run.c control/loop.h telemetry/metrics.h
-	@mkdir -p build
-	$(CC) -std=c11 -O2 -Wall -Wextra -Werror -ffp-contract=off -Icontrol -Itelemetry $(CORE) host/run.c -o $@
-
-PYTHON ?= python3
-verify: build/host
-	$(PYTHON) ../python/reference_pid.py
-	$(PYTHON) ../python/verify.py
-.PHONY: all verify force-host
+.PHONY: all

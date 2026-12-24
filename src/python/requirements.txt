@@ -2,5 +2,3 @@ numpy>=1.24
 scipy>=1.10
 matplotlib>=3.7
 pyelftools>=0.30
-unicorn>=2.0
-Pillow>=10.0
