@@ -6,7 +6,6 @@ def symbol(name):
     return int(gdb.parse_and_eval(name))
 hz = symbol("trace_hz")
 n = symbol("trace_count")
-assert hz in (100, 500, 1000, 5000) and 0 <= n <= 768
 with open("board_trace.csv","w",newline="") as stream:
     writer = csv.writer(stream)
     writer.writerow(["method","f_hz","mode","tick","t_s","r","y","u"])

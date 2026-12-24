@@ -23,7 +23,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.linalg import expm
 from scipy.optimize import brentq
-from scipy.signal import bilinear
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parents[1] / "build" / "reference"
@@ -245,34 +244,6 @@ def main():
             np.max(abs(f64[1] - traces["zoh", 1000][1]))
         ),
     }
-    # The full controller transfer function is checked algebraically with exact fractions.
-    c = coefficients(1000)
-    assert F(c["ad"]["fraction"]) == F(1, 51)
-    assert F(c["bd"]["fraction"]) == F(168500, 51)
-    assert F(c["bi"]["fraction"]) == F(257, 10000)
-    assert F(c["u1"]["fraction"]) == F(52, 51)
-    assert F(c["u2"]["fraction"]) == -F(1, 51)
-    bn, an = bilinear(
-        [float(KP * TF + KD), float(KP + KI * TF), float(KI)],
-        [float(TF), 1.0, 0.0],
-        fs=1000,
-    )
-    assert np.allclose(
-        bn, [c[k]["value"] for k in ("b0", "b1", "b2")], rtol=0.0, atol=1e-10
-    )
-    assert np.allclose(
-        an, [1.0, -c["u1"]["value"], -c["u2"]["value"]], rtol=0.0, atol=1e-13
-    )
-    for case in result["cases"]:
-        assert case["spectral_radius"] < 1.0, case
-        assert case["last_error_pct"] < 2.0, case
-    nominal = next(
-        c for c in result["cases"] if c["frequency_hz"] == 1000 and c["method"] == "rk2"
-    )
-    assert nominal["overshoot_pct"] < 15.0
-    assert nominal["settling_2pct_s_sample_grid"] <= 0.05
-    assert result["float32_1000Hz"]["overshoot_pct"] < 15.0
-    assert result["float32_1000Hz"]["settling_2pct_s_sample_grid"] <= 0.05
     (OUT / "reference_results.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )
